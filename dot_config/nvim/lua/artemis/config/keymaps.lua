@@ -32,15 +32,6 @@ keymap.set('n', '<leader>i', function()
   -- require("artemis.lsp").toggleInlayHints()
 end)
 
--- Yank current file path
-keymap.set('n', '<leader>yf', function() require('artemis.utils.editor').yank_relative_path_with_line() end, { desc = 'Yank relative path with line number' })
-
-keymap.set('n', '<leader>yp', function() require('artemis.utils.editor').yank_absolute_path_with_line() end, { desc = 'Yank absolute path with line number' })
-
-keymap.set('v', '<leader>cc', ":<C-u>lua require('artemis.utils.editor').copy_as_codeblock()<CR>", { desc = 'Copy as codeblock' })
-
-keymap.set('n', '<leader>j', function() require('artemis.utils.editor').open_package_json() end, { desc = 'Open package.json in floating window' })
-
 keymap.set('n', '<A-k>', "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = 'Move Up' })
 keymap.set('n', '<A-j>', "<cmd>execute 'move .+' . v:count1<cr>==", { desc = 'Move Down' })
 keymap.set('i', '<A-j>', '<esc><cmd>m .+1<cr>==gi', { desc = 'Move Down' })

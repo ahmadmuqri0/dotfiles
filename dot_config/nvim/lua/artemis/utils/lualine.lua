@@ -38,28 +38,6 @@ local function get_root()
   return normalize(get_cwd())
 end
 
---- ⏺ The pretty_path function (lines 82-149) creates a lualine component that displays the current file path in a formatted, condensed way. Here's what it does:
---
--- Options (with defaults):
--- - relative: "cwd" or "root" - determines what the path is relative to
--- - modified_hl: "MatchParen" - highlight group for modified files
--- - directory_hl: "" - highlight group for directory portion
--- - filename_hl: "Bold" - highlight group for filename
--- - modified_sign: "" - symbol appended to modified files
--- - readonly_icon: " 󰌾 " - icon shown for readonly files
--- - length: 3 - max number of path segments to show
---
--- Behavior:
---
--- 1. Makes path relative - Strips the cwd or project root prefix from the absolute path, showing only the relevant portion
--- 2. Truncates long paths - If the path has more segments than length, it shows the first segment, an ellipsis (…), then the last segments. For example: src/…/components/Button.lua
--- 3. Applies highlighting - Different highlight groups for:
---   - Directory portion (dimmer by default)
---   - Filename (bold by default)
---   - Modified files (uses MatchParen highlight)
--- 4. Shows indicators - Appends a modified sign if the buffer is modified, and a readonly icon if the buffer is readonly
--- 5. Windows compatibility - Handles case-insensitive path matching on Windows
-
 ---@param opts? {relative: "cwd"|"root", modified_hl: string?, directory_hl: string?, filename_hl: string?, modified_sign: string?, readonly_icon: string?, length: number?}
 function M.pretty_path(opts)
   opts = vim.tbl_extend('force', {

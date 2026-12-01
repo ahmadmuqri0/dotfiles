@@ -130,12 +130,10 @@ require('conform').setup({
     lua = { 'stylua' },
     sh = { 'shfmt' },
     fish = { 'fish_indent' },
+    cpp = { 'clang-format' },
   },
   formatters = {
     oxfmt = {
-      -- Treat oxfmt as available only when the project has an oxfmt config
-      -- (.oxfmtrc.json / .oxfmtrc.jsonc). Without it, oxfmt is skipped and the
-      -- formatter list falls back to prettier.
       require_cwd = true,
     },
   },

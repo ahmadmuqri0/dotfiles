@@ -1,4 +1,5 @@
 local keymap = vim.keymap
+local Snacks = require('snacks')
 
 local map = function(keymaps)
   for _, keymap_entry in ipairs(keymaps) do
@@ -21,7 +22,7 @@ end
 map({
   {
     '<leader>e',
-    function() require('oil').toggle_float(nil, { preview = {} }) end,
+    function() Snacks.explorer.open() end,
     desc = 'Toggle file explorer',
   },
 })
@@ -51,7 +52,6 @@ map({
 })
 
 -- LSP
-local Snacks = require('snacks')
 map({
   {
     'gI',
