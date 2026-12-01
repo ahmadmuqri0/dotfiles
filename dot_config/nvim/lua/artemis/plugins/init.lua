@@ -25,8 +25,8 @@ vim.pack.add({
   { src = gh('stevearc/conform.nvim') },
   -- LSP
   { src = gh('neovim/nvim-lspconfig') },
-  -- Util
-  -- { src = gh('stevearc/oil.nvim') },
+  { src = gh('mason-org/mason.nvim') },
+  { src = gh('WhoIsSethDaniel/mason-tool-installer.nvim') },
 })
 
 require('artemis.plugins.ui')
