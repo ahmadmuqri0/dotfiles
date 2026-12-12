@@ -20,6 +20,17 @@ vim.cmd.colorscheme('ayu')
 
 require('mini.icons').setup()
 require('mini.icons').mock_nvim_web_devicons()
+require('fidget').setup()
+
+local excludes = {
+  '*.uid',
+  '*.import',
+  'server.pipe',
+  '.godot',
+  '.mono',
+  '*.translation',
+  'target',
+}
 
 require('snacks').setup({
   indent = { enabled = true },
@@ -27,7 +38,21 @@ require('snacks').setup({
   picker = {
     enabled = true,
     sources = {
-      grep = { hidden = true },
+      files = {
+        hidden = true,
+        ignored = true,
+        exclude = excludes,
+      },
+      grep = {
+        hidden = true,
+        ignored = true,
+        exclude = excludes,
+      },
+      explorer = {
+        hidden = true,
+        ignored = true,
+        exclude = excludes,
+      },
     },
   },
   notifier = { enabled = true },
@@ -41,7 +66,9 @@ require('snacks').setup({
     },
   },
   words = { enabled = true },
-  explorer = { enabled = true },
+  explorer = {
+    enabled = true,
+  },
   image = { enabled = true },
   lazygit = {
     enabled = true,
