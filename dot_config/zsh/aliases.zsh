@@ -3,7 +3,7 @@ alias e='exit'
 
 alias mkdir='mkdir -pv'
 
-alias ls='eza -la --icons --git --color=always --group-directories-first'
+alias ls='eza --icons --git --color=always --group-directories-first'
 alias ll='eza -alF --icons --git --color=always --group-directories-first'
 
 alias tree='eza --tree --icons --color=always --group-directories-first'
