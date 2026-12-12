@@ -246,6 +246,10 @@ border_color_unfocused = "#40C057FF"
 match.title = "^Bevy - .*"
 default_floating = true
 
+[[window_rule]]
+match.title = '\(DEBUG\)'
+default_floating = true
+
 # ==============================================================================
 # Layer rules
 
