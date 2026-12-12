@@ -99,6 +99,7 @@ follows_mouse = "always"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+I" = { action = "spawn hyprpicker -a", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+B" = { action = "spawn brave", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+Shift+K" = "cheatsheet-toggle"
