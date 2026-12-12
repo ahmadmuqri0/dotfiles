@@ -71,6 +71,10 @@ vim.opt.wildignore:append({ '*.o', '*.obj', '*.pyc', '*.class', '*.jar' })
 
 -- Diff view
 vim.opt.fillchars:append('diff:╱')
+
+vim.o.messagesopt = vim.o.messagesopt
+  :gsub("timeout:%d+", "timeout:5000")
+
 -- For floating cmdline and messages
 require('vim._core.ui2').enable({
   enable = true,
@@ -103,9 +107,5 @@ require('vim._core.ui2').enable({
       wmsg = 'msg',
       typed_cmd = 'cmd',
     },
-    cmd = { height = 0.5 },
-    dialog = { height = 0.5 },
-    msg = { height = 0.3, timeout = 5000 },
-    pager = { height = 0.5 },
   },
 })
