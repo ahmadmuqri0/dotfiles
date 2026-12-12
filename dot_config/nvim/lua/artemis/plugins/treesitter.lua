@@ -43,6 +43,9 @@ local ensure_installed = {
   'vimdoc',
   'xml',
   'yaml',
+  'gdscript',
+  'godot_resource',
+  'gdshader',
 }
 
 local function install_parsers() TS.install(ensure_installed) end
