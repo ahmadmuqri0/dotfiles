@@ -32,6 +32,7 @@ vim.pack.add({
 })
 
 require('artemis.plugins.ui')
+require('artemis.plugins.statusline')
 require('artemis.plugins.treesitter')
 require('artemis.plugins.editor')
 require('artemis.plugins.formatter')

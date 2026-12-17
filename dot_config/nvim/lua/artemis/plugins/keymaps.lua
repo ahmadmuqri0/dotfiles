@@ -161,7 +161,7 @@ map({
   { '<leader>n', Snacks.picker.notifications, desc = 'Notifications' },
   {
     '<leader>gg',
-    function() require('artemis.utils.lazygit').open() end,
+    function() require('artemis.plugins.lazygit').open() end,
     desc = 'Lazygit',
   },
   {

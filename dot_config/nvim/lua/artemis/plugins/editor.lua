@@ -22,10 +22,6 @@ require('blink.cmp').setup({
       auto_show = true,
       auto_show_delay_ms = 200,
     },
-    ghost_text = {
-      -- TODO: Specify AI completion
-      enabled = vim.g.ai_cmp,
-    },
   },
 
   -- sources = {
@@ -57,7 +53,45 @@ require('blink.cmp').setup({
   },
 
   appearance = {
-    kind_icons = Artemis.icons.kinds,
+    -- stylua: ignore
+    kind_icons = {
+      Array         = ' ',
+      Boolean       = '󰨙 ',
+      Class         = ' ',
+      Color         = ' ',
+      Control       = ' ',
+      Collapsed     = ' ',
+      Constant      = '󰏿 ',
+      Constructor   = ' ',
+      Enum          = ' ',
+      EnumMember    = ' ',
+      Event         = ' ',
+      Field         = ' ',
+      File          = ' ',
+      Folder        = ' ',
+      Function      = '󰊕 ',
+      Interface     = ' ',
+      Key           = ' ',
+      Keyword       = ' ',
+      Method        = '󰊕 ',
+      Module        = ' ',
+      Namespace     = '󰦮 ',
+      Null          = ' ',
+      Number        = '󰎠 ',
+      Object        = ' ',
+      Operator      = ' ',
+      Package       = ' ',
+      Property      = ' ',
+      Reference     = ' ',
+      Snippet       = '󱄽 ',
+      String        = ' ',
+      Struct        = '󰆼 ',
+      Text          = ' ',
+      TypeParameter = ' ',
+      Unit          = ' ',
+      Value         = ' ',
+      Variable      = '󰀫 ',
+    },
   },
 })
 

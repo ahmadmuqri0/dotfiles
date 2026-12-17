@@ -1,6 +1,3 @@
----@class utils.lualine
-local M = {}
-
 -- Root detection markers (similar to LazyVim)
 local root_patterns = { '.git', 'lua', 'package.json', 'Makefile', 'Cargo.toml', 'go.mod', 'pyproject.toml' }
 
@@ -39,7 +36,7 @@ local function get_root()
 end
 
 ---@param opts? {relative: "cwd"|"root", modified_hl: string?, directory_hl: string?, filename_hl: string?, modified_sign: string?, readonly_icon: string?, length: number?}
-function M.pretty_path(opts)
+local function pretty_path(opts)
   opts = vim.tbl_extend('force', {
     relative = 'cwd',
     modified_hl = 'MatchParen',
@@ -132,31 +129,9 @@ function M.pretty_path(opts)
   end
 end
 
--- ⏺ The root_dir function (lines 152-193) creates a lualine component that displays the project root directory name with configurable visibility based on its relationship to the current working directory.
---
---   Options (with defaults):
---   - cwd: false - show when root equals cwd
---   - subdirectory: true - show when root is a subdirectory of cwd
---   - parent: true - show when root is a parent of cwd
---   - other: true - show when root and cwd are unrelated
---   - icon: "󱉭 " - icon displayed before the directory name
---   - color: function returning Special highlight color
---
---   Behavior:
---
---   1. Determines relationship between the project root and cwd, then decides whether to show the component based on that relationship:
---     - root == cwd: Only shows if opts.cwd is true
---     - root is inside cwd (e.g., cwd=~/projects, root=~/projects/myapp): Shows if opts.subdirectory is true
---     - root is parent of cwd (e.g., cwd=~/projects/myapp/src, root=~/projects/myapp): Shows if opts.parent is true
---     - unrelated paths: Shows if opts.other is true
---   2. Returns a lualine component table with:
---     - A function that renders the icon + directory basename
---     - A cond function that hides the component when the relationship option is disabled
---     - The configured color
---
---   Use case: This lets you show the project root name in your statusline only in certain situations—for example, hiding it when you're already at the root (since it's obvious), but showing it when you've cd'd into a subdirectory.
----@param opts? {cwd:false, subdirectory: true, parent: true, other: true, icon?:string}
-function M.root_dir(opts)
+--- Show the project root when it differs from the working directory by default.
+---@param opts? {cwd?:boolean, subdirectory?:boolean, parent?:boolean, other?:boolean, icon?:string}
+local function root_dir(opts)
   opts = vim.tbl_extend('force', {
     cwd = false,
     subdirectory = true,
@@ -197,7 +172,7 @@ end
 --- Pair with "RecordingEnter"/"RecordingLeave" in lualine's `options.refresh.events`
 --- so it appears and disappears without waiting for the refresh timer.
 ---@param opts? {icon?:string, color?:table|fun():table}
-function M.macro_recording(opts)
+local function macro_recording(opts)
   opts = vim.tbl_extend('force', {
     icon = '󰑋 ',
     color = function() return { fg = Snacks.util.color('DiagnosticError'), gui = 'bold' } end,
@@ -210,4 +185,71 @@ function M.macro_recording(opts)
   }
 end
 
-return M
+-- Reuse the diagnostic signs configured by artemis.plugins.ui.
+local signs = vim.diagnostic.config().signs.text
+local severity = vim.diagnostic.severity
+
+require('lualine').setup({
+  options = {
+    theme = 'ayu_mirage',
+    globalstatus = true,
+    disabled_filetypes = { statusline = { 'dashboard', 'alpha', 'ministarter', 'snacks_dashboard' } },
+    refresh = {
+      events = {
+        'WinEnter',
+        'BufEnter',
+        'BufWritePost',
+        'SessionLoadPost',
+        'FileChangedShellPost',
+        'VimResized',
+        'Filetype',
+        'CursorMoved',
+        'CursorMovedI',
+        'ModeChanged',
+        'RecordingEnter',
+        'RecordingLeave',
+      },
+    },
+  },
+  sections = {
+    lualine_a = { 'mode' },
+    lualine_b = { 'branch' },
+    lualine_c = {
+      root_dir(),
+      { 'filetype', icon_only = true, separator = '', padding = { left = 1, right = 0 } },
+      { pretty_path() },
+    },
+    lualine_x = {
+      macro_recording(),
+      {
+        'diagnostics',
+        symbols = {
+          error = signs[severity.ERROR],
+          warn = signs[severity.WARN],
+          info = signs[severity.INFO],
+          hint = signs[severity.HINT],
+        },
+      },
+      {
+        'diff',
+        symbols = { added = ' ', modified = ' ', removed = ' ' },
+        source = function()
+          local gitsigns = vim.b.gitsigns_status_dict
+          if gitsigns then
+            return {
+              added = gitsigns.added,
+              modified = gitsigns.changed,
+              removed = gitsigns.removed,
+            }
+          end
+        end,
+      },
+    },
+    lualine_y = {
+      { 'progress', separator = ' ', padding = { left = 1, right = 1 } },
+    },
+    lualine_z = {
+      { 'location', padding = { left = 1, right = 1 } },
+    },
+  },
+})
