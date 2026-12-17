@@ -1,0 +1,26 @@
+os:
+  edit: "if [ -z \"$NVIM\" ]; then nvim -- {{filename}}; else nvim --server \"$NVIM\" --remote-send \"q\"; nvim --server \"$NVIM\" --remote-send '<Cmd>lua require(\"artemis.plugins.lazygit\").focus_origin()<CR>'; nvim --server \"$NVIM\" --remote {{filename}}; fi"
+  editAtLine: "if [ -z \"$NVIM\" ]; then nvim +{{line}} -- {{filename}}; else nvim --server \"$NVIM\" --remote-send \"q\"; nvim --server \"$NVIM\" --remote-send '<Cmd>lua require(\"artemis.plugins.lazygit\").focus_origin()<CR>'; nvim --server \"$NVIM\" --remote {{filename}}; nvim --server \"$NVIM\" --remote-send \":{{line}}<CR>\"; fi"
+  editPreset: "nvim-remote"
+gui:
+  nerdFontsVersion: "3"
+  theme:
+    activeBorderColor:
+      - "#ffa759"
+      - "bold"
+    unstagedChangesColor:
+      - "#ff6666"
+    selectedLineBgColor:
+      - "#23344b"
+    searchingActiveBorderColor:
+      - "bold"
+    optionsTextColor:
+      - "#ffd173"
+    inactiveBorderColor:
+      - "#6c7a8b"
+    defaultFgColor:
+      - "#cccac2"
+    cherryPickedCommitFgColor:
+      - "#ffd173"
+    cherryPickedCommitBgColor:
+      - "#73d0ff"
