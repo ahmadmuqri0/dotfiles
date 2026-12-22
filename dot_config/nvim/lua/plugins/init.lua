@@ -1,0 +1,8 @@
+require('plugins.colorscheme')
+require('plugins.util')
+require('plugins.editor')
+require('plugins.ui')
+require('plugins.treesitter')
+require('plugins.coding')
+require('plugins.lsp')
+require('plugins.formatting')
