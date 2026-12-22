@@ -46,6 +46,8 @@ later(function()
         { '<leader>g', group = 'git' },
         { '<leader>f', group = 'pickers' },
         { '<leader>d', group = 'diagnostics' },
+        { '<leader>s', group = 'search' },
+        { '<leader>u', group = 'ui' },
         { '[', group = 'prev' },
         { ']', group = 'next' },
         { 'g', group = 'goto' },
