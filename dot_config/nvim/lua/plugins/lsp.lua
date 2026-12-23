@@ -44,6 +44,7 @@ now_if_args(function()
   local opts = {
     servers = {
       lua_ls = {},
+      clangd = { mason = false },
     },
 
     features = {
