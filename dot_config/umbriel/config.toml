@@ -182,7 +182,6 @@ follows_mouse = "always"
 #Noctalia
 "Mod+C" = "spawn noctalia msg panel-toggle control-center"
 "Mod+Comma" = "spawn noctalia msg settings-toggle"
-"Alt+S" = "spawn noctalia msg panel-toggle session"
 "Alt+Tab" = "spawn noctalia msg window-switcher"
 "Mod+Shift+L" = "spawn noctalia msg session lock"
 "Print" = "spawn noctalia msg screenshot-region"
