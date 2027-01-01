@@ -44,6 +44,10 @@ now_if_args(function()
   local opts = {
     servers = {
       lua_ls = {},
+      emmet_ls = {},
+      cssls = {},
+      vtsls = {},
+      rust_analyzer = {},
       clangd = { mason = false },
     },
 
