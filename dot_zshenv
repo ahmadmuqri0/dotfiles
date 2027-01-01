@@ -4,8 +4,25 @@ export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 
+# ---------- ENV VARS ----------
+export DOTNET_ROOT="$HOME/.dotnet"
+
 # ---------- PATH ----------
-export PATH="$PATH:$HOME/.local/bin:$HOME/.config/composer/vendor/bin:$HOME/.bun/bin:$HOME/go/bin:$HOME/.opencode/bin:$HOME/.local/share/fnm:$HOME/.local/share/pnpm:$HOME/.cargo/bin:$HOME/.laravel/bin:$HOME/.dotnet/tools"
+export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.config/composer/vendor/bin"
+export PATH="$PATH:$HOME/.bun/bin"
+export PATH="$PATH:$HOME/go/bin"
+export PATH="$PATH:$HOME/.opencode/bin"
+export PATH="$PATH:$HOME/.local/share/fnm"
+export PATH="$PATH:$HOME/.local/share/pnpm"
+export PATH="$PATH:$HOME/.cargo/bin"
+export PATH="$PATH:$HOME/.laravel/bin"
+export PATH="$PATH:$HOME/.dotnet"
 
 # ---------- PAGER ----------
 export MANPAGER="bat -l man -p"
+
+# ---------- DOTNET ----------
+if [ -x '/home/muqri/.dotnetup/dotnetup' ]; then
+    eval "$('/home/muqri/.dotnetup/dotnetup' env script --shell zsh --dotnet --dotnetup)"
+fi
